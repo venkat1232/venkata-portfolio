@@ -1,16 +1,52 @@
-# React + Vite
+# Venkata Jarugula — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site built with React 19, Vite, Tailwind CSS, and Framer Motion.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # production build in dist/
+npm run preview  # serve the production build locally
+npm run lint
+```
 
-## React Compiler
+## Editing content
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All site content lives in `src/data.js`: bio, stats, services, projects and case studies,
+skills, experience, education, certifications, testimonials, Insights notes, and social links.
+The content follows the resume; keep the two in sync.
 
-## Expanding the ESLint configuration
+### Placeholders
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Entries marked `placeholder: true` show on the dev server with a dashed **Placeholder** badge and are
+**left out of the production build**. A section with nothing but placeholders is hidden on the live site.
+To publish an entry, replace its content and delete `placeholder: true`.
+
+| What | Where in `src/data.js` | Also needed |
+| --- | --- | --- |
+| Certifications | `CERTIFICATIONS` | Optional verification links |
+| GenAI / agentic project | `PROJECTS` (id 4) | Case study details |
+| Recommendations | `TESTIMONIALS` | Each person's permission |
+
+## Meeting scheduling
+
+"Book a call" buttons open the Cal.com scheduler (`BOOKING.url` in `src/data.js`) in a popup, and the contact
+panel has a "Book a call" tab with the calendar inline. Cal.com's script (`src/cal.js`) loads only when a visitor
+opens the scheduler. To change the meeting type, paste a different Cal.com event link into `BOOKING.url`.
+
+## Configuration
+
+Create a `.env` file to override these optional settings:
+
+```
+VITE_FORMSPREE_ID=your_form_id          # contact form (defaults to the current form)
+VITE_PLAUSIBLE_DOMAIN=vkjarugula.com    # enables Plausible analytics in production builds
+```
+
+The contact form includes a Formspree honeypot field (`_gotcha`) to filter spam.
+
+## Social share image
+
+`public/og-image.png` (1200×630) is the preview image shown when the site is shared on LinkedIn, Slack, etc.
